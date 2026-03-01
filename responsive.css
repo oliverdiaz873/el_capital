@@ -1,0 +1,136 @@
+/**
+ * ESTILOS RESPONSIVOS - BANCO EL CAPITAL
+ * -------------------------------------
+ * Este archivo maneja la adaptación del sitio a diferentes tamaños de pantalla.
+ */
+
+/* 0. CONFIGURACIÓN GLOBAL DE COMPONENTES MÓVILES */
+/* Ocultar el menú móvil por defecto en todas las resoluciones */
+.mobile-nav-overlay {
+    display: none;
+}
+
+/* 1. DISPOSITIVOS PEQUEÑOS (Móviles por defecto) */
+@media (max-width: 1023px) {
+    /* Mostrar botón de menú móvil */
+    .mobile-menu-btn {
+        display: flex !important;
+    }
+
+    /* Ocultar navegación de escritorio */
+    .desktop-nav {
+        display: none !important;
+    }
+
+    /* Menú móvil desplegable */
+    .mobile-nav-overlay {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 300px;
+        height: 100vh;
+        background-color: var(--white);
+        z-index: 200;
+        box-shadow: var(--shadow-xl);
+        transition: right 0.4s ease;
+        padding: 5rem 2rem;
+        display: flex; /* Se activa el flexbox solo en móviles */
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .mobile-nav-overlay.active {
+        right: 0;
+    }
+
+    .mobile-nav-link {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .mobile-nav-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        color: var(--primary-color);
+        cursor: pointer;
+    }
+
+    /* Ajustes de Hero */
+    .slide-title {
+        font-size: 2rem !important;
+    }
+
+    .slide-desc {
+        font-size: 1rem !important;
+    }
+
+    /* Ajustes de Grids */
+    .features-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .about-grid[style*="grid-template-columns: repeat(3, 1fr)"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* 2. TABLETS (min-width: 768px) */
+@media (min-width: 768px) {
+    .slide-title { 
+        font-size: 3.75rem; 
+    }
+    
+    .loan-card { 
+        flex-direction: row; 
+    }
+    
+    .loan-info { 
+        width: 33.33%; 
+    }
+    
+    .loan-form-container { 
+        width: 66.66%; 
+    }
+    
+    .form-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    
+    .col-span-2 { 
+        grid-column: span 2; 
+    }
+    
+    .footer-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    
+    .footer-bottom { 
+        flex-direction: row; 
+        justify-content: space-between; 
+    }
+}
+
+/* 3. ESCRITORIO (min-width: 1024px) */
+@media (min-width: 1024px) {
+    .desktop-nav { 
+        display: block !important; 
+    }
+    
+    .mobile-menu-btn { 
+        display: none !important; 
+    }
+    
+    .about-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    
+    .footer-grid { 
+        grid-template-columns: repeat(4, 1fr); 
+    }
+}

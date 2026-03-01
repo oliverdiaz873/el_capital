@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco El Capital | Tu futuro, nuestro compromiso</title>
+    
+    <!-- FUENTES Y RECURSOS EXTERNOS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- LIBRERÍAS DE TERCEROS: Swiper (Carrusel) y Lucide (Iconos) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- ESTILOS PERSONALIZADOS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+    <!-- CABECERA Y NAVEGACIÓN -->
+    <header id="main-header">
+        <div class="container">
+            <!-- Bloque del Logo: Se ajustó el tamaño para mayor visibilidad -->
+            <a href="index.html" class="logo-container">
+                <img src="assets/image/logo/logo_sinfondo.png" alt="Banco El Capital Logo" class="logo-img">
+                <span class="logo-text">EL CAPITAL</span>
+            </a>
+
+            <!-- Menú de Navegación para Escritorio -->
+            <nav class="desktop-nav">
+                <ul class="nav-list">
+                    <!-- Dropdown: Sobre Nosotros -->
+                    <li class="nav-item">
+                        <a href="nosotros.html" class="nav-link">
+                            Sobre Nosotros <i data-lucide="chevron-down" style="width: 1rem; height: 1rem;"></i>
+                        </a>
+                        <ul class="dropdown">
+                            <li class="dropdown-item"><a href="nosotros.html#historia">Nuestra Historia</a></li>
+                            <li class="dropdown-item"><a href="nosotros.html#mision">Misión y Visión</a></li>
+                        </ul>
+                    </li>
+                    <!-- Dropdown: Cuentas -->
+                    <li class="nav-item">
+                        <a href="cuentas.html" class="nav-link">
+                            Cuentas <i data-lucide="chevron-down" style="width: 1rem; height: 1rem;"></i>
+                        </a>
+                        <ul class="dropdown">
+                            <li class="dropdown-item"><a href="cuentas.html#ahorros">Cuenta de Ahorros</a></li>
+                            <li class="dropdown-item"><a href="cuentas.html#corriente">Cuenta Corriente</a></li>
+                            <li class="dropdown-item"><a href="cuentas.html#nomina">Cuenta Nómina</a></li>
+                            <li class="dropdown-item"><a href="#">Tarjetas de Débito</a></li>
+                        </ul>
+                    </li>
+                    <!-- Dropdown: Inversiones -->
+                    <li class="nav-item">
+                        <a href="inversiones.html" class="nav-link">
+                            Inversiones <i data-lucide="chevron-down" style="width: 1rem; height: 1rem;"></i>
+                        </a>
+                        <ul class="dropdown">
+                            <li class="dropdown-item"><a href="inversiones.html#fondos">Fondos Mutuos</a></li>
+                            <li class="dropdown-item"><a href="inversiones.html#acciones">Acciones y Valores</a></li>
+                        </ul>
+                    </li>
+                    <!-- Enlace simple: Atención al Cliente -->
+                    <li class="nav-item">
+                        <a href="atencion.html" class="nav-link">Atención al Cliente</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Botón de Acción Principal (CTA) -->
+            <div class="desktop-nav">
+                <a href="#loan-section" class="btn btn-accent">
+                    Pedir Préstamo
+                </a>
+            </div>
+            <!-- Botón Hamburguesa para Móviles -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn" style="display: none;">
+                <i data-lucide="menu" style="width: 2rem; height: 2rem;"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO: Carrusel Principal con imágenes locales -->
+    <section class="hero-section">
+        <div class="swiper main-carousel">
+            <div class="swiper-wrapper">
+                <!-- Slide 1: General -->
+                <div class="swiper-slide">
+                    <img src="assets/image/banners/banner1.jpg" alt="Banner 1" class="slide-img">
+                    <div class="slide-content animate-fade-in-up">
+                        <h1 class="slide-title">Tu futuro financiero comienza aquí</h1>
+                        <p class="slide-desc">En El Capital te ayudamos a construir tus sueños con las mejores tasas del mercado.</p>
+                        <a href="#loan-section" class="btn btn-accent" style="padding: 1rem 2rem; font-size: 1.125rem;">Inicia tu solicitud</a>
+                    </div>
+                </div>
+                <!-- Slide 2: Inversiones -->
+                <div class="swiper-slide">
+                    <img src="assets/image/banners/banner2.jpg" alt="Banner 2" class="slide-img" style="opacity: 0.4;">
+                    <div class="slide-content">
+                        <h1 class="slide-title">Inversiones que crecen contigo</h1>
+                        <p class="slide-desc">Expertos financieros a tu disposición para maximizar tu patrimonio.</p>
+                        <a href="inversiones.html" class="btn btn-accent" style="background-color: white; color: var(--primary-color); padding: 1rem 2rem; font-size: 1.125rem;">Ver inversiones</a>
+                    </div>
+                </div>
+                <!-- Slide 3: Seguridad -->
+                <div class="swiper-slide">
+                    <img src="assets/image/banners/banner3.jpg" alt="Banner 3" class="slide-img" style="opacity: 0.4;">
+                    <div class="slide-content">
+                        <h1 class="slide-title">Seguridad y Confianza</h1>
+                        <p class="slide-desc">Tus ahorros protegidos por la tecnología más avanzada del mundo bancario.</p>
+                        <a href="nosotros.html" class="btn btn-accent" style="padding: 1rem 2rem; font-size: 1.125rem;">Conocer más</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Elementos de control del carrusel -->
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: SOBRE NOSOTROS (Breve Resumen) -->
+    <section id="about" class="section-padding" style="background-color: white;">
+        <div class="container">
+            <div class="about-grid">
+                <!-- Imagen con efecto hover (zoom suave) -->
+                <div class="about-img-wrapper">
+                    <img src="assets/image/banner_sobre_nosotros/sobre_nosotros.png" alt="Sobre Nosotros" class="about-img">
+                </div>
+                <!-- Texto descriptivo y pilares del banco -->
+                <div>
+                    <span class="tagline">Nuestra Institución</span>
+                    <h2 class="section-title">Banco El Capital: Más de 50 años liderando el mercado financiero</h2>
+                    <p class="section-desc">
+                        Fundado en 1974, Banco El Capital ha sido el pilar de desarrollo para miles de familias y empresas. Nos dedicamos a proporcionar soluciones financieras innovadoras que se adaptan a tus necesidades reales.
+                    </p>
+                    <!-- Grid de características (Icono + Texto) -->
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon-box">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <span class="font-semibold">Seguridad Total</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon-box">
+                                <i data-lucide="globe"></i>
+                            </div>
+                            <span class="font-semibold">Presencia Global</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon-box">
+                                <i data-lucide="zap"></i>
+                            </div>
+                            <span class="font-semibold">Rapidez Digital</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon-box">
+                                <i data-lucide="users"></i>
+                            </div>
+                            <span class="font-semibold">Atención Personalizada</span>
+                        </div>
+                    </div>
+                    <a href="nosotros.html" class="btn btn-outline">
+                        Leer nuestra historia
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: SOLICITUD DE PRÉSTAMO -->
+    <section id="loan-section" class="section-padding">
+        <div class="container">
+            <div class="loan-card">
+                <!-- Lado Izquierdo: Información y beneficios -->
+                <div class="loan-info">
+                    <h3 class="slide-title" style="font-size: 2rem; margin-bottom: 1rem;">¿Necesitas un préstamo?</h3>
+                    <p style="color: #d1d5db; margin-bottom: 1.5rem;">Completa el formulario y uno de nuestros asesores se pondrá en contacto contigo en menos de 24 horas.</p>
+                    <ul style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.875rem;">
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="check-circle" style="width: 1rem; height: 1rem; color: var(--accent-color);"></i> Aprobación inmediata</li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="check-circle" style="width: 1rem; height: 1rem; color: var(--accent-color);"></i> Tasas competitivas</li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="check-circle" style="width: 1rem; height: 1rem; color: var(--accent-color);"></i> Sin cargos ocultos</li>
+                    </ul>
+                </div>
+                <!-- Lado Derecho: Formulario interactivo -->
+                <div class="loan-form-container">
+                    <form id="loan-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nombre Completo</label>
+                                <input type="text" placeholder="Ej. Juan Pérez" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Correo Electrónico</label>
+                                <input type="email" placeholder="juan@ejemplo.com" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" placeholder="+54 11 2345 6789" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Tipo de Préstamo</label>
+                                <select class="form-control">
+                                    <option>Hipotecario</option>
+                                    <option>Personal</option>
+                                    <option>Vehicular</option>
+                                    <option>Emprendimiento</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-span-2">
+                                <label>Monto Solicitado ($)</label>
+                                <input type="number" placeholder="Ej. 10000" class="form-control" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            Enviar Solicitud
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Columna 1: Branding y Social Media -->
+                <div>
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/image/logo/logo_sinfondo.png" alt="Logo">
+                        <span class="logo-text" style="color: white; font-size: 1.25rem;">EL CAPITAL</span>
+                    </a>
+                    <p style="color: #9ca3af; margin-bottom: 1.5rem;">Transformando vidas a través de la excelencia financiera y la innovación tecnológica constante.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i data-lucide="facebook" style="width: 1.25rem; height: 1.25rem;"></i></a>
+                        <a href="#" class="social-link"><i data-lucide="twitter" style="width: 1.25rem; height: 1.25rem;"></i></a>
+                        <a href="#" class="social-link"><i data-lucide="instagram" style="width: 1.25rem; height: 1.25rem;"></i></a>
+                        <a href="#" class="social-link"><i data-lucide="linkedin" style="width: 1.25rem; height: 1.25rem;"></i></a>
+                    </div>
+                </div>
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div>
+                    <h4 class="footer-title">Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="#">Tasas y Comisiones</a></li>
+                        <li><a href="#">Bolsa de Trabajo</a></li>
+                        <li><a href="#">Sala de Prensa</a></li>
+                    </ul>
+                </div>
+                <!-- Columna 3: Productos del Banco -->
+                <div>
+                    <h4 class="footer-title">Productos</h4>
+                    <ul class="footer-links">
+                        <li><a href="cuentas.html">Cuentas Personales</a></li>
+                        <li><a href="#loan-section">Préstamos Express</a></li>
+                        <li><a href="inversiones.html">Inversiones Seguras</a></li>
+                        <li><a href="#">Tarjetas de Crédito</a></li>
+                    </ul>
+                </div>
+                <!-- Columna 4: Información de Contacto Directo -->
+                <div>
+                    <h4 class="footer-title">Contacto</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i data-lucide="map-pin" class="contact-icon"></i>
+                            <span>Av. Financiera 123, Distrito Capital</span>
+                        </li>
+                        <li>
+                            <i data-lucide="phone" class="contact-icon"></i>
+                            <span>0800-ELCAPITAL (352-274825)</span>
+                        </li>
+                        <li>
+                            <i data-lucide="mail" class="contact-icon"></i>
+                            <span>contacto@elcapital.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Copyright y Enlaces Legales -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Banco El Capital. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacidad</a>
+                    <a href="#">Términos</a>
+                    <a href="#">Seguridad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CARGA DE SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script src="responsive.js"></script>
+</body>
+</html>

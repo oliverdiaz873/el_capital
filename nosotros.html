@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros | Banco El Capital</title>
+    
+    <!-- FUENTES Y ESTILOS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+    <!-- CABECERA (Header) 
+         Nota: En subpáginas se usa la clase 'scrolled' por defecto para fondo blanco fijo.
+    -->
+    <header id="main-header" class="scrolled">
+        <div class="container">
+            <!-- Logo con enlace a Home -->
+            <a href="index.html" class="logo-container">
+                <img src="assets/image/logo/logo_sinfondo.png" alt="Banco El Capital Logo" class="logo-img">
+                <span class="logo-text">EL CAPITAL</span>
+            </a>
+
+            <!-- Navegación Compartida -->
+            <nav class="desktop-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="nosotros.html" class="nav-link">
+                            Sobre Nosotros <i data-lucide="chevron-down" style="width: 1rem; height: 1rem;"></i>
+                        </a>
+                        <ul class="dropdown">
+                            <li class="dropdown-item"><a href="nosotros.html#historia">Nuestra Historia</a></li>
+                            <li class="dropdown-item"><a href="nosotros.html#mision">Misión y Visión</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cuentas.html" class="nav-link">
+                            Cuentas <i data-lucide="chevron-down" style="width: 1rem; height: 1rem;"></i>
+                        </a>
+                        <ul class="dropdown">
+                            <li class="dropdown-item"><a href="cuentas.html#ahorros">Cuenta de Ahorros</a></li>
+                            <li class="dropdown-item"><a href="cuentas.html#corriente">Cuenta Corriente</a></li>
+                            <li class="dropdown-item"><a href="cuentas.html#nomina">Cuenta Nómina</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="inversiones.html" class="nav-link">
+                            Inversiones <i data-lucide="chevron-down" style="width: 1rem; height: 1rem;"></i>
+                        </a>
+                        <ul class="dropdown">
+                            <li class="dropdown-item"><a href="inversiones.html#fondos">Fondos Mutuos</a></li>
+                            <li class="dropdown-item"><a href="inversiones.html#acciones">Acciones y Valores</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="atencion.html" class="nav-link">Atención al Cliente</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="desktop-nav">
+                <a href="index.html#loan-section" class="btn btn-accent">
+                    Pedir Préstamo
+                </a>
+            </div>
+            <!-- Botón Hamburguesa para Móviles -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn" style="display: none;">
+                <i data-lucide="menu" style="width: 2rem; height: 2rem;"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main style="padding-top: 100px;">
+        <section class="section-padding">
+            <div class="container">
+                <!-- Introducción -->
+                <div class="text-center mb-8">
+                    <span class="tagline">Conócenos</span>
+                    <h1 class="section-title">Sobre Nosotros</h1>
+                    <p class="section-desc" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+                        En Banco El Capital, nuestra prioridad es tu bienestar financiero. Descubre por qué somos la mejor opción para manejar tu dinero.
+                    </p>
+                </div>
+
+                <!-- Bloque de Historia -->
+                <div id="historia" class="about-grid mb-8">
+                    <div class="about-img-wrapper">
+                        <img src="assets/image/banner_sobre_nosotros/sobre_nosotros.png" alt="Nuestra Historia" class="about-img">
+                    </div>
+                    <div>
+                        <h2 class="section-title" style="font-size: 1.75rem;">Nuestra Historia</h2>
+                        <p class="section-desc">
+                            Fundado en 1974 por un grupo de visionarios, Banco El Capital nació con la idea de democratizar el acceso a servicios financieros de calidad. A lo largo de las décadas, hemos crecido junto a nuestros clientes, superando crisis y celebrando éxitos que han forjado nuestra sólida reputación actual.
+                        </p>
+                        <p class="section-desc">
+                            Hoy en día, somos una institución líder, reconocida por nuestra innovación tecnológica y nuestro trato humano inigualable.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bloque de Misión y Visión -->
+                <div id="mision" class="features-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem;">
+                    <!-- Tarjeta Misión -->
+                    <div style="background-color: white; padding: 2.5rem; border-radius: 1.5rem; box-shadow: var(--shadow-lg);">
+                        <div class="feature-icon-box" style="margin-bottom: 1.5rem; width: 3.5rem; height: 3.5rem;">
+                            <i data-lucide="target" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                        <h3 class="font-bold mb-4" style="font-size: 1.5rem;">Nuestra Misión</h3>
+                        <p class="section-desc">Proveer soluciones financieras innovadoras y seguras que impulsen el crecimiento de las personas y empresas en nuestra región.</p>
+                    </div>
+                    <!-- Tarjeta Visión -->
+                    <div style="background-color: white; padding: 2.5rem; border-radius: 1.5rem; box-shadow: var(--shadow-lg);">
+                        <div class="feature-icon-box" style="margin-bottom: 1.5rem; width: 3.5rem; height: 3.5rem;">
+                            <i data-lucide="eye" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                        <h3 class="font-bold mb-4" style="font-size: 1.5rem;">Nuestra Visión</h3>
+                        <p class="section-desc">Ser el banco más confiable y preferido por los clientes, liderando la transformación digital de la banca.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA (Sincronizado) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="footer-logo">
+                        <img src="assets/image/logo/logo_sinfondo.png" alt="Logo">
+                        <span class="logo-text" style="color: white; font-size: 1.25rem;">EL CAPITAL</span>
+                    </a>
+                    <p style="color: #9ca3af; margin-bottom: 1.5rem;">Transformando vidas a través de la excelencia financiera y la innovación tecnológica constante.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i data-lucide="facebook" style="width: 1.25rem; height: 1.25rem;"></i></a>
+                        <a href="#" class="social-link"><i data-lucide="twitter" style="width: 1.25rem; height: 1.25rem;"></i></a>
+                        <a href="#" class="social-link"><i data-lucide="instagram" style="width: 1.25rem; height: 1.25rem;"></i></a>
+                        <a href="#" class="social-link"><i data-lucide="linkedin" style="width: 1.25rem; height: 1.25rem;"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Enlaces Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="#">Tasas y Comisiones</a></li>
+                        <li><a href="#">Bolsa de Trabajo</a></li>
+                        <li><a href="#">Sala de Prensa</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Productos</h4>
+                    <ul class="footer-links">
+                        <li><a href="cuentas.html">Cuentas Personales</a></li>
+                        <li><a href="index.html#loan-section">Préstamos Express</a></li>
+                        <li><a href="inversiones.html">Inversiones Seguras</a></li>
+                        <li><a href="#">Tarjetas de Crédito</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contacto</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i data-lucide="map-pin" class="contact-icon"></i>
+                            <span>Av. Financiera 123, Distrito Capital</span>
+                        </li>
+                        <li>
+                            <i data-lucide="phone" class="contact-icon"></i>
+                            <span>0800-ELCAPITAL (352-274825)</span>
+                        </li>
+                        <li>
+                            <i data-lucide="mail" class="contact-icon"></i>
+                            <span>contacto@elcapital.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Banco El Capital. Todos los derechos reservados.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacidad</a>
+                    <a href="#">Términos</a>
+                    <a href="#">Seguridad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Principal -->
+    <script src="main.js"></script>
+    <script src="responsive.js"></script>
+</body>
+</html>

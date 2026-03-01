@@ -1,0 +1,563 @@
+/**
+ * HOJA DE ESTILOS PRINCIPAL - BANCO EL CAPITAL
+ * -------------------------------------------
+ * Este archivo contiene todos los estilos visuales del sitio,
+ * organizados por variables, utilidades y componentes.
+ */
+
+/* 1. VARIABLES GLOBALES (Design Tokens) */
+:root {
+    /* Colores corporativos */
+    --primary-color: #0a2342;    /* Azul Marino: Confianza y Seguridad */
+    --secondary-color: #1e3a5f;  /* Azul Medio: Complementario */
+    --accent-color: #c5a059;     /* Dorado/Arena: Exclusividad y Éxito */
+    --light-color: #f4f7f6;      /* Gris Muy Claro: Fondo general */
+    --white: #ffffff;
+    
+    /* Colores de texto */
+    --text-gray: #4b5563;
+    --text-light-gray: #9ca3af;
+    
+    /* Sombras (Shadows) */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* 2. ESTILOS BASE Y RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al usar anclas (#) */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-color);
+    color: var(--primary-color);
+    line-height: 1.5;
+    overflow-x: hidden; /* Evita scroll horizontal no deseado */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 3. CLASES DE UTILIDAD (LAYOUT) */
+.container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section-padding { padding: 5rem 0; }
+.text-center { text-align: center; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+
+/* Márgenes y Flexbox rápidos */
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-12 { gap: 3rem; }
+
+/* 4. CABECERA (HEADER) Y NAVEGACIÓN */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: transparent; /* Se vuelve blanco con JS al hacer scroll */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Color de texto y logo cuando el header está al inicio (transparente) */
+header .logo-text,
+header .nav-link {
+    color: var(--white);
+}
+
+/* Estado del header al hacer scroll o en subpáginas */
+header.scrolled {
+    padding: 0.5rem 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Color de texto y logo cuando el header tiene fondo blanco */
+header.scrolled .logo-text,
+header.scrolled .nav-link {
+    color: var(--primary-color);
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+/* Logo y Texto del Banco */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-img {
+    height: 6rem; 
+    width: auto;
+}
+
+.logo-text {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: inherit; /* Hereda del padre (header) */
+    transition: color 0.4s ease;
+}
+
+/* Menú de Navegación */
+.desktop-nav {
+    display: none; /* Oculto en móviles */
+}
+
+.nav-list {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: inherit; /* Hereda del padre (header) */
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: color 0.4s ease;
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+}
+
+/* 5. MENÚ DESPLEGABLE (DROPDOWN) */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 0.5rem;
+    width: 14rem;
+    background-color: var(--white);
+    box-shadow: var(--shadow-xl);
+    border-radius: 0.375rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    border-top: 4px solid var(--accent-color);
+}
+
+.nav-item:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item a {
+    display: block;
+    padding: 0.75rem 1rem;
+    transition: background 0.3s;
+}
+
+.dropdown-item a:hover {
+    background-color: var(--light-color);
+    color: var(--accent-color);
+}
+
+.dropdown-item:not(:first-child) {
+    border-top: 1px solid #f3f4f6;
+}
+
+/* 6. BOTONES (BUTTONS) */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-accent:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 0.5rem;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* 7. CARRUSEL HERO (SWIPER) */
+.hero-section {
+    padding-top: 0;
+}
+
+.swiper-slide {
+    position: relative;
+    background-color: var(--primary-color);
+    height: 80vh;
+}
+
+/* Capa oscura sobre las imágenes del banner para legibilidad del texto */
+.swiper-slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(10, 35, 66, 0.6), rgba(10, 35, 66, 0.2));
+    z-index: 1;
+}
+
+.slide-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1rem;
+    color: var(--white);
+}
+
+.slide-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.slide-desc {
+    font-size: 1.25rem;
+    color: #e5e7eb;
+    max-width: 42rem;
+    margin-bottom: 2rem;
+}
+
+/* 8. SECCIÓN SOBRE NOSOTROS */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-img-wrapper {
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-xl);
+}
+
+.about-img {
+    transition: transform 0.7s ease;
+    display: block;
+}
+
+.about-img:hover {
+    transform: scale(1.05);
+}
+
+.tagline {
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.section-desc {
+    color: var(--text-gray);
+    margin-bottom: 1.5rem;
+}
+
+/* Pilares/Features */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.feature-icon-box {
+    background-color: var(--light-color);
+    padding: 0.75rem;
+    border-radius: 9999px;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 9. TARJETA DE PRÉSTAMO Y FORMULARIO */
+.loan-card {
+    max-width: 56rem;
+    margin: 0 auto;
+    background-color: var(--white);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.loan-info {
+    background-color: var(--primary-color);
+    padding: 3rem;
+    color: var(--white);
+}
+
+.loan-form-container {
+    padding: 3rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.2);
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--accent-color);
+    color: var(--white);
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* 10. PIE DE PÁGINA (FOOTER) */
+footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding-top: 5rem;
+    padding-bottom: 2.5rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-logo img {
+    height: 6rem;
+}
+
+/* Redes Sociales */
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link {
+    background-color: var(--secondary-color);
+    padding: 0.75rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-link:hover {
+    background-color: var(--accent-color);
+}
+
+.footer-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links li {
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    color: var(--text-light-gray);
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.contact-info li {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: var(--text-light-gray);
+}
+
+.contact-icon {
+    color: var(--accent-color);
+    flex-shrink: 0;
+}
+
+/* Copyright Bar */
+.footer-bottom {
+    border-top: 1px solid #1f2937;
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* 11. ANIMACIONES (Keyframes) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* 13. BARRA DE DESPLAZAMIENTO (Scrollbar) PERSONALIZADA */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
